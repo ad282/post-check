@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-title" content="投稿確認"><title>Instagram投稿の確認</title>
+<style>
+:root{--ink:#1f1b16;--sub:#6a635a;--line:#e3dfd8;--bg:#f4f4f2;--card:#fff;--y:#f7bf0a;--ysoft:#fff3c9;--red:#c2301c;--redsoft:#fdeae6;--green:#1f7a4a;--greensoft:#e4f4ea;--blue:#285f9e;--bluesoft:#e6eff9}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.7;padding-bottom:88px;font-feature-settings:"palt"}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:5px 12px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hin{max-width:1080px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:800;font-size:16px;line-height:1.35;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:9px 0 10px;font-size:11.5px;color:var(--sub);position:relative;min-height:58px;line-height:1.4}
+nav svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+nav button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--y)}
+nav b{position:absolute;top:5px;left:calc(50% + 7px);background:var(--red);color:#fff;font-size:11px;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px}
+main{max-width:1080px;margin:auto;padding:20px 16px}
+h1{font-size:21px;line-height:1.45;font-weight:800;text-wrap:balance}
+h2{font-size:16px;font-weight:800;margin:26px 0 10px}
+.lead{color:var(--sub);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.btn{display:block;width:100%;min-height:50px;padding:11px 18px;border-radius:10px;font-weight:700;text-align:center}
+.btn.p{background:var(--y)}.btn.p:hover{background:#eab200}
+.btn.s{background:#fff;border:1.5px solid var(--ink)}.btn.s:hover{background:#f4f4f2}
+.btn:disabled{opacity:.45;cursor:default}
+.next{background:var(--ink);color:#fff;border-radius:14px;padding:20px;margin-top:16px}
+.next p{color:#ded9d0;margin:4px 0 16px}.next strong{font-size:18px;line-height:1.5;display:block}
+.next .btn{color:var(--ink)}
+.flow{list-style:none;padding:0;display:grid;gap:8px}
+.flow li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.flow i{font-style:normal;font-weight:800;width:30px;height:30px;line-height:30px;border-radius:50%;text-align:center;background:#ebe9e4;flex:none}
+.flow .now{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flow .now i{background:var(--y)}.flow .fin i{background:var(--green);color:#fff}
+.flow b{display:block;line-height:1.5}.flow span{font-size:13px;color:var(--sub);line-height:1.5;display:block}
+.flow em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:6px;background:#ebe9e4}
+.flow em.you{background:var(--ysoft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;white-space:nowrap;line-height:1.7}
+.reel{background:var(--redsoft);color:var(--red)}.feed{background:var(--bluesoft);color:var(--blue)}.story{background:#eee9f6;color:#5b3f8c}
+.st{background:#ebe9e4;color:#4d473f}.st.review{background:var(--ysoft);color:#6d4f00}.st.fixing{background:var(--bluesoft);color:var(--blue)}.st.approved,.st.posted{background:var(--greensoft);color:var(--green)}.st.hold{background:var(--redsoft);color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal .w{background:#fff;text-align:center;font-size:12px;color:var(--sub);padding:4px 0}
+.day{background:#fff;min-height:74px;padding:4px 3px;text-align:left;font-size:12px;display:flex;flex-direction:column;gap:3px;align-items:stretch;line-height:1.35;min-width:0}
+.day>span:first-child{font-variant-numeric:tabular-nums}
+.day.sat>span:first-child{color:var(--blue)}.day.sun>span:first-child{color:var(--red)}
+button.day:hover{background:#fffaf0}
+.day.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.day .tag{padding:1px 0;text-align:center;font-size:10.5px;overflow:hidden}
+.cal .th{width:100%;max-width:74px}.cal .view{border-radius:5px}.day .st{font-size:10px}.day .t{display:none}.day .dots{color:#8b74b5;font-size:10px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin:10px 0}
+dl{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;margin:12px 0}dt{color:var(--sub);font-size:13px;padding-top:1px}dd{margin:0;min-width:0}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+button.item:hover{border-color:var(--ink)}
+.item .th{width:64px;flex:none}.item .bd{min-width:0;flex:1}.item b{display:block;line-height:1.5}
+.item small{display:block;color:var(--sub);font-size:13px}
+.view{position:relative;overflow:hidden;border-radius:10px;background:#2a1b10;width:100%;aspect-ratio:9/16;container-type:inline-size;isolation:isolate}
+.view.f{aspect-ratio:4/5}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .45s}.sc.on{opacity:1}
+.sc>svg,.sc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc.on>svg,.sc.on>img{animation:zoom 5s ease-out both}
+.zoomed .sc>svg,.zoomed .sc>img{scale:1.45}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.tel{position:absolute;left:5%;right:5%;top:15%;text-align:center;font-weight:900;font-size:10cqw;line-height:1.28;color:#ffd91a;-webkit-text-stroke:2.2cqw #17100a;paint-order:stroke fill;text-wrap:balance;word-break:auto-phrase}
+.big .tel{font-size:13.6cqw}
+.view.f .tel{top:7%}
+.bandl{position:absolute;left:0;right:0;bottom:0;background:#17100a;color:#fff;text-align:center;font-weight:800;font-size:5.6cqw;padding:2.6cqw}
+.bars{position:absolute;left:4%;right:4%;top:2.5%;display:flex;gap:3px;z-index:3}.bars i{flex:1;height:3px;border-radius:2px;background:#ffffff66}.bars i.on{background:#fff}
+.smp{position:absolute;right:3%;bottom:15cqw;font-size:max(8px,3.4cqw);background:#000a;color:#fff;border-radius:3px;padding:0 5px;z-index:3}
+.th .smp,.th .bars,.th .bandl{display:none}
+.stm{animation:stm 2.6s ease-in-out infinite}.stm.b{animation-delay:-1.3s}
+@keyframes stm{0%{transform:translateY(16px);opacity:0}45%{opacity:.75}100%{transform:translateY(-34px);opacity:0}}
+.detail{display:grid;gap:20px;margin-top:14px}
+.pv{max-width:290px;margin:0 auto;width:100%}
+.cap{white-space:pre-wrap;background:#f7f7f5;border-radius:10px;padding:12px 14px}
+.acts{display:grid;gap:10px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{border:1.5px solid #c9c3b9;border-radius:22px;padding:8px 14px;min-height:44px;font-size:14px;background:#fff}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea{width:100%;min-height:92px;border:1.5px solid #c9c3b9;border-radius:10px;padding:11px;background:#fff;font-size:16px;line-height:1.6}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px}.ba p{font-weight:700;font-size:13px;margin-bottom:5px}
+.back{padding:8px 0;min-height:44px;font-weight:700;color:var(--blue)}
+.work{padding:30px 18px;text-align:center}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid #e9e5dd;border-top-color:var(--y);margin:0 auto 14px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.steps{list-style:none;padding:0;text-align:left;max-width:340px;margin:16px auto 0;display:grid;gap:8px}
+.steps li{color:#8d867c;display:flex;gap:10px}.steps li:before{content:"○";width:1.2em;flex:none}.steps li.ok{color:var(--ink)}.steps li.ok:before{content:"✓";color:var(--green);font-weight:800}
+.link{display:grid;gap:8px}.link small,.link span{display:block;color:var(--sub);font-size:13px}.link b{font-size:16px}.link p{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;font-weight:700}.link i{width:3px;height:36px;background:var(--y);position:relative}.link i:before,.link i:after{content:"";position:absolute;left:-5px;border:6.5px solid transparent}.link i:before{top:-11px;border-bottom-color:var(--y)}.link i:after{bottom:-11px;border-top-color:var(--y)}
+.wall{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px;align-items:start}.wall button{text-align:left;min-width:0}.wall button:hover .view{outline:3px solid var(--y)}.wall span{margin-top:6px}.wall button>span{display:flex;flex-wrap:wrap;gap:4px}.wall .smp{margin:0}.wall small{color:var(--sub);font-size:13px}@media(min-width:800px){.wall{grid-template-columns:repeat(5,1fr)}}
+.hist{border-left:3px solid var(--line);padding-left:14px;display:grid;gap:10px;font-size:14px}.hist small{color:var(--sub);display:block}
+.info{background:var(--bluesoft);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.info.ok{background:var(--greensoft)}
+.clock{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.foot{text-align:center;margin-top:34px}.foot button{font-size:13px;color:var(--sub);text-decoration:underline;padding:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--green);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;z-index:50;width:max-content;max-width:90vw;text-align:center}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:92px;gap:8px;overflow-x:auto;padding-bottom:8px}
+.strip p{font-size:12px;text-align:center;margin-top:3px;font-variant-numeric:tabular-nums}
+#side{margin-top:14px}
+@media(min-width:800px){
+body{padding-bottom:30px}nav{position:static;border:0;margin-left:auto;gap:4px}nav button{flex:none;padding:8px 18px;font-size:14px;min-height:46px}nav svg{display:none}nav b{left:auto;right:0;top:2px}
+main{padding:32px 20px}h1{font-size:26px}.flow{grid-template-columns:1fr 1fr}
+.next{display:flex;align-items:center;gap:30px;padding:26px}.next>div{flex:1}.next p{margin-bottom:0}.next .btn{width:auto;min-width:230px}
+.day{min-height:104px;padding:7px 8px;font-size:13px}.day .tag{font-size:12px;text-align:left;padding:1px 7px}.day .t{display:block;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}#side{margin-top:0}
+.detail{grid-template-columns:290px 1fr;gap:34px}.acts{grid-template-columns:1fr 1fr}.list.g{grid-template-columns:1fr 1fr}
+.toast{bottom:36px}}
+@media(min-width:800px){.link{grid-template-columns:1fr 170px 1fr;align-items:center}.link p{flex-direction:column;gap:16px;text-align:center}.link i{transform:rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.spin{animation:none}}
+
+[hidden]{display:none!important}.login{max-width:400px;margin:8vh auto 0}.login form,.form{display:grid;gap:14px;margin-top:18px}
+label.f{display:grid;gap:4px;font-weight:700;font-size:14px}input,select{font:inherit;font-size:16px;font-weight:400;border:1.5px solid #c9c3b9;border-radius:10px;padding:10px 11px;min-height:46px;background:#fff;color:inherit;width:100%}input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.err{background:var(--redsoft);color:var(--red);border-radius:10px;padding:10px 14px;font-weight:700}.err:empty{display:none}
+.code{font-size:26px;letter-spacing:.3em;text-align:center}.link1{color:var(--blue);font-weight:700;padding:10px;min-height:44px}
+.media{background:#17100a;border-radius:12px;overflow:hidden;min-height:200px;display:grid;place-items:center;color:#fff}.media img,.media video{width:100%;display:block}
+.media+.media{margin-top:10px}.th img{width:100%;border-radius:8px;display:block}.none{display:grid;place-items:center;aspect-ratio:4/5;border-radius:8px;background:#e9e6e0;color:var(--sub);font-size:11px;text-align:center;line-height:1.4}
+.mon{display:flex;align-items:center;gap:6px;margin-bottom:10px}.mon button{min-width:44px;min-height:44px;border-radius:10px;font-size:20px;font-weight:700}.mon button:hover{background:#e6e4df}
+.day.out{background:#f1f0ed;min-height:0}.wall .none{aspect-ratio:9/16}.user{font-size:13px;color:var(--sub);white-space:nowrap;margin-left:auto}
+.row{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st.failed{background:var(--redsoft);color:var(--red)}.st.posting{background:var(--bluesoft);color:var(--blue)}.busy{opacity:.55;pointer-events:none}
+@media(min-width:800px){.user{margin-left:10px}.row{grid-template-columns:1.3fr 1fr 150px 110px;align-items:center}.acts.one{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="hin"><div class="brand">投稿確認<small>Instagram</small></div><nav id="nav" aria-label="メニュー"></nav><span class="user" id="user"></span></div></header>
+<main id="app"></main>
+<script>
+const API_URL='https://script.google.com/macros/s/AKfycby867aTdjORz_5wTSJU6DXY9IBgNffBEgdFUpTU_p3AYgHARnqn2Z36BLsm-P2BGn96/exec',K='postcheck_';
+const ls={get:k=>{try{return localStorage.getItem(K+k)||''}catch(e){return''}},set:(k,v)=>{try{v?localStorage.setItem(K+k,v):localStorage.removeItem(K+k)}catch(e){}}};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),br=s=>esc(s).replace(/\n/g,'<br>');
+const N={reel:'リール',feed:'フィード',story:'ストーリーズ'},ST={plan:'制作待ち',review:'確認待ち',fixing:'修正中',approved:'承認済み',posting:'投稿処理中',posted:'投稿済み',failed:'投稿できず'},SM={plan:'予定',review:'確認待',fixing:'修正中',approved:'承認済',posting:'投稿中',posted:'投稿済',failed:'要確認'},RO={admin:'管理者',staff:'制作担当',client:'お客様'};
+const WK='日月火水木金土',pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const when=p=>{const [y,m,d]=p.date.split('-').map(Number);return `${m}/${d}(${WK[new Date(y,m-1,d).getDay()]}) ${p.time}`},at=s=>s?`${+s.slice(5,7)}/${+s.slice(8,10)} ${s.slice(11,16)}`:'';
+const late=p=>['approved','review','fixing','plan'].includes(p.status)&&new Date(`${p.date}T${p.time}:00+09:00`)<Date.now();
+let TOKEN=ls.get('token'),D=null,S={tab:'home',open:null,mode:'',sel:null,ym:'',f:'all',edit:null,users:null},CACHE={},seq=0;
+async function post(b){let r;try{r=await fetch(API_URL,{method:'POST',body:JSON.stringify(b),credentials:'omit',redirect:'follow'})}catch(e){throw new Error('通信できませんでした。電波の状態をご確認ください')}
+let j;try{j=await r.json()}catch(e){throw new Error('サーバーから正しい返事がありませんでした。少し待ってからお試しください')}
+if(!j.ok){if(j.auth){TOKEN='';ls.set('token','');D=null;login()}throw new Error(j.error||'エラーが起きました')}return j}
+const call=async(name,...args)=>(await post({action:'call',token:TOKEN,name,args})).data;
+function toast(t,bad){document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast';if(bad)e.style.background='var(--red)';e.setAttribute('role',bad?'alert':'status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),bad?6000:2800)}
+async function run(fn,ok){const a=$('app');if(a.classList.contains('busy'))return;a.classList.add('busy');try{await fn();if(ok)toast(ok)}catch(e){toast(e.message,1)}finally{a.classList.remove('busy')}}
+async function load(){D=await call('state');if(!S.ym){const f=D.posts.filter(p=>p.date>=today()&&p.status!=='posted').map(p=>p.date).sort()[0];S.ym=(f||today()).slice(0,7)}}
+/* ログイン */
+function login(err=''){$('nav').innerHTML='';$('user').textContent='';const m=ls.get('email');$('app').innerHTML=`<div class="login"><h1>ログイン</h1><p class="lead">ご登録のメールアドレスに、6桁の確認コードをお送りします。</p><form id="f1"><label class="f">メールアドレス<input id="em" type="email" autocomplete="email" required value="${esc(m)}"></label><div class="err" id="er" role="alert">${esc(err)}</div><button class="btn p">確認コードを送る</button></form></div>`;
+$('f1').onsubmit=e=>{e.preventDefault();const v=$('em').value.trim();run(async()=>{await post({action:'requestCode',email:v});ls.set('email',v);code(v)})}}
+function code(m){$('app').innerHTML=`<div class="login"><h1>確認コードを入力</h1><p class="lead">${esc(m)} にお送りしました。届かないときは、迷惑メールもご確認ください。</p><form id="f2"><label class="f">6桁の数字<input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="btn p">ログイン</button><button type="button" class="link1" id="re">メールアドレスを入れ直す</button></form></div>`;$('cd').focus();$('re').onclick=()=>login();
+$('f2').onsubmit=e=>{e.preventDefault();run(async()=>{const j=await post({action:'verify',email:m,code:$('cd').value});TOKEN=j.token;ls.set('token',TOKEN);await load();render()})}}
+/* 部品 */
+const P=id=>D.posts.find(p=>p.id===id),by=(...s)=>D.posts.filter(p=>s.includes(p.status)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),tag=p=>`<span class="tag ${esc(p.type)}">${N[p.type]||''}</span>`,st=p=>`<span class="tag st ${esc(p.status)}">${ST[p.status]||''}</span>${late(p)?' <span class="tag st hold">予定時刻を過ぎています</span>':''}`;
+const thumb=p=>/^data:image\/jpeg;base64,/.test(p.thumb)?`<img src="${esc(p.thumb)}" alt="">`:`<div class="none">${p.media.length?'作品あり':'制作待ち'}</div>`;
+const item=p=>`<button class="item" data-a="open" data-v="${p.id}"><div class="th">${thumb(p)}</div><div class="bd">${tag(p)} ${st(p)}<b>${esc(p.title)}</b><small>${when(p)}</small></div></button>`;
+const I={home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z',plan:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',check:'M4 12l5 5L20 6',works:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',admin:'M12 5v14M5 12h14'};
+function nav(){const n=by('review').length;$('user').textContent=D.me.name;$('nav').innerHTML=[['home','ホーム'],['plan','カレンダー'],['check','確認・承認'],['works','作品一覧'],...(D.me.staff?[['admin','登録・管理']]:[])].map(([k,t])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?'on':''}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${I[k]}"/></svg>${t}${k==='check'&&n?`<b aria-label="確認待ち${n}件">${n}</b>`:''}</button>`).join('')}
+/* 画面 */
+function home(){const rv=by('review'),fx=by('fixing'),bad=by('failed'),ap=by('approved').filter(p=>!late(p)),w=D.log.filter(l=>l.kind!=='posting').slice(-8).reverse();
+const n=rv.length?[`${rv.length}件の確認をお願いします`,'承認された投稿だけが、予定の日時に投稿されます。','check','確認する']:['確認待ちの作品はありません','新しい作品が届くと、ここに表示されます。','plan','カレンダーを見る'];
+return `<h1>Instagram投稿の確認</h1><p class="lead">計画の確認から承認、修正のご指示まで、この画面だけで行えます。</p><section class="next"><div><strong>${n[0]}</strong><p>${n[1]}</p></div><button class="btn p" data-a="tab" data-v="${n[2]}">${n[3]}</button></section>
+${bad.length?`<h2>投稿できなかったもの</h2><div class="list g">${bad.map(item).join('')}</div>`:''}<h2>これから投稿されるもの</h2>${ap.length?`<div class="list g">${ap.slice(0,6).map(item).join('')}</div>`:'<div class="card">承認済みの投稿はまだありません。</div>'}${fx.length?`<h2>修正中</h2><div class="list g">${fx.map(item).join('')}</div>`:''}
+${w.length?`<h2>最近の動き</h2><div class="card"><div class="hist">${w.map(l=>{const p=P(l.id);return `<div><small>${at(l.at)}　${esc(l.by)}${p?'　'+esc(p.title):''}</small>${br(l.text)}</div>`}).join('')}</div></div>`:''}${D.me.staff?'':'<div class="foot"><button data-a="logout">ログアウト</button></div>'}`}
+function plan(){const [y,m]=S.ym.split('-').map(Number),off=(new Date(y,m-1,1).getDay()+6)%7,len=new Date(y,m,0).getDate(),ps=D.posts.filter(p=>p.date.startsWith(S.ym)),ok=D.plans[S.ym],days=[...Array(off).fill(0),...Array.from({length:len},(_,i)=>i+1)];while(days.length%7)days.push(0);
+const sel=S.sel&&S.sel.startsWith(S.ym)?ps.filter(p=>p.date===S.sel).sort((a,b)=>a.time.localeCompare(b.time)):null;
+return `<div class="mon"><button data-a="mon" data-v="-1" aria-label="前の月">‹</button><h1>${y}年${m}月</h1><button data-a="mon" data-v="1" aria-label="次の月">›</button></div><p class="lead">${ps.length?`投稿${ps.length}件。日付を押すと、内容を確認できます。`:'この月の計画はまだありません。'}</p><div class="legend"></div>
+<div class="two"><div class="cal">${[...'月火水木金土日'].map(w=>`<div class="w">${w}</div>`).join('')}${days.map((d,i)=>{if(!d)return '<div class="day out"></div>';const k=`${S.ym}-${pad(d)}`,q=ps.filter(p=>p.date===k),main=q.filter(p=>p.type!=='story'),s=q.length-main.length;return `<button class="day ${i%7===5?'sat':i%7===6?'sun':''} ${S.sel===k?'sel':''}" data-a="sel" data-v="${k}" aria-label="${m}月${d}日 ${q.length?q.map(p=>N[p.type]+' '+esc(p.title)+' '+ST[p.status]).join('、'):'投稿なし'}"><span>${d}</span>${main.map(p=>`<span class="tag ${p.type}">${N[p.type]}</span>${p.thumb?`<div class="th">${thumb(p)}</div>`:`<span class="t">${esc(p.title)}</span>`}<span class="tag st ${p.status}">${SM[p.status]}</span>`).join('')}${s?`<span class="dots">${'●'.repeat(Math.min(s,3))}</span>`:''}</button>`}).join('')}</div>
+<div id="side">${sel?(sel.length?`<div class="list">${sel.map(item).join('')}</div>`:'<div class="card">この日の投稿はありません。</div>'):''}
+${ps.length?`<div style="margin-top:14px">${ok?`<div class="info ok"><b>${m}月の計画は承認済みです。</b><br>${at(ok.at)}　${esc(ok.by)}</div>`:`<div class="card"><b>${m}月の計画</b><p class="lead" style="margin-bottom:12px">日程と企画の承認です。作品は、できあがってから1件ずつ確認します。</p><button class="btn p" data-a="okplan">この計画を承認する</button></div>`}</div>`:''}</div></div>`}
+function check(){const g=[['review'],['fixing'],['failed'],['approved','posting'],['posted']],t=['確認待ち','修正中','投稿できなかったもの','承認済み','投稿済み'];const h=g.map((k,i)=>{let l=by(...k);const n=l.length;if(k[0]==='posted')l=l.reverse().slice(0,10);return n?`<h2>${t[i]} ${n}件</h2><div class="list g">${l.map(item).join('')}</div>`:''}).join('');return `<h1>確認・承認</h1>`+(h||'<div class="card" style="margin-top:16px">届いている作品はまだありません。</div>')}
+function works(){const l=D.posts.filter(p=>p.media.length).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)),c=k=>l.filter(p=>k==='all'||p.type===k);return `<h1>作品一覧</h1><p class="lead">作った画像・動画を、まとめてご覧いただけます。</p><div class="chips">${[['all','すべて'],...Object.entries(N)].map(([k,t])=>`<button class="chip ${S.f===k?'on':''}" aria-pressed="${S.f===k}" data-a="filter" data-v="${k}">${t} ${c(k).length}</button>`).join('')}</div>${c(S.f).length?`<div class="wall">${c(S.f).map(p=>`<button data-a="open" data-v="${p.id}"><div class="th">${thumb(p)}</div><span>${tag(p)} ${st(p)}</span><small>${when(p)}</small></button>`).join('')}</div>`:'<div class="card">作品はまだありません。</div>'}`}
+const CH=['文字をもっと大きく','冒頭をもっと目を引く場面に','料理をもっと寄りで見せる','全体をもっと明るく','投稿文を短く'];
+function detail(p){const lg=D.log.filter(l=>l.id===p.id).reverse(),can=p.status==='review';
+return `<button class="back" data-a="close">← 戻る</button><div>${tag(p)} ${st(p)}</div><h1 style="margin-top:6px">${esc(p.title)}</h1><div class="detail"><div class="pv">${p.media.length?p.media.map((_,i)=>`<div class="media" data-m="${i}">読み込んでいます</div>`).join(''):'<div class="none">作品は制作中です</div>'}</div><div>
+<dl style="margin-top:0"><dt>投稿日時</dt><dd>${when(p)}</dd>${p.aim?`<dt>企画</dt><dd>${br(p.aim)}</dd>`:''}${p.ver?`<dt>版</dt><dd>${p.ver}版目</dd>`:''}${p.note?`<dt>確認事項</dt><dd>${br(p.note)}</dd>`:''}</dl>
+<b>投稿文</b><div class="cap">${esc(p.caption)||'まだありません'}</div>${p.status==='posted'?`<div class="info ok"><b>${at(p.postedAt)}に投稿しました。</b>${/^https:\/\/(www\.)?instagram\.com\//.test(p.permalink)?`<br><a href="${esc(p.permalink)}" target="_blank" rel="noopener">Instagramで見る</a>`:''}</div>`:''}${p.status==='failed'?`<div class="err" style="margin-top:14px">投稿できませんでした：${esc(p.error)}</div>`:''}
+${S.mode==='fix'?`<h2>どこを直しますか</h2><div class="chips">${CH.map(c=>`<button class="chip" data-a="chip" data-v="${c}">${c}</button>`).join('')}</div><label class="f">修正のご指示<textarea id="ft" placeholder="例：最初の文字をもっと目立たせてください"></textarea></label><div class="acts"><button class="btn p" data-a="send">この内容で依頼する</button><button class="btn s" data-a="nofix">やめる</button></div>`:can?`<div class="acts"><button class="btn p" data-a="ok">承認する</button><button class="btn s" data-a="fix">修正を依頼する</button></div>`:p.status==='plan'?`<div class="acts one"><button class="btn s" data-a="fix">企画へのご意見を送る</button></div>`:['approved','failed'].includes(p.status)||(p.status==='posting'&&D.me.staff)?`<div class="acts one"><button class="btn s" data-a="undo">${p.status==='approved'?'承認を取り消す':p.status==='failed'?'確認待ちに戻す':'投稿処理を止めて確認待ちに戻す'}</button></div>`:''}
+${D.me.staff&&!['posting','posted'].includes(p.status)?`<div class="acts"><button class="btn s" data-a="edit" data-v="${p.id}">内容を編集</button><button class="btn s" data-a="up">${p.media.length?'修正版を登録':'作品を登録'}</button></div><input type="file" id="file" hidden accept="${p.type==='reel'?'video/mp4':p.type==='feed'?'image/*':'image/*,video/mp4'}" ${p.type==='feed'?'multiple':''}>`:''}
+${lg.length?`<h2>これまでのやり取り</h2><div class="hist">${lg.map(l=>`<div><small>${at(l.at)}　${esc(l.by)}${l.ver?`　${l.ver}版目`:''}</small>${br(l.text)}</div>`).join('')}</div>`:''}</div></div>`}
+function admin(){if(S.edit)return form();return `<h1>登録・管理</h1><div class="acts one" style="margin-bottom:20px"><button class="btn p" data-a="edit" data-v="">新しい投稿を追加</button></div>${(l=>l.length?`<h2>修正の依頼 ${l.length}件</h2><div class="list g">${l.map(item).join('')}</div>`:'')(by('fixing'))}${(l=>l.length?`<h2>作品を登録するもの ${l.length}件</h2><div class="list g">${l.map(item).join('')}</div>`:'')(by('plan'))}
+${D.me.admin?`<h2>利用できる人</h2><div class="card" id="us">${S.users.map((u,i)=>`<div class="row"><input aria-label="メールアドレス" data-u="${i}.email" type="email" value="${esc(u.email)}" placeholder="メールアドレス"><input aria-label="お名前" data-u="${i}.name" value="${esc(u.name)}" placeholder="お名前"><select aria-label="権限" data-u="${i}.role">${Object.entries(RO).map(([k,t])=>`<option value="${k}" ${u.role===k?'selected':''}>${t}</option>`).join('')}</select><button class="link1" data-a="deluser" data-v="${i}">外す</button></div>`).join('')}<div class="acts"><button class="btn s" data-a="adduser">人を追加</button><button class="btn p" data-a="saveusers">保存する</button></div></div>`:''}<div class="foot"><button data-a="logout">ログアウト</button></div>`}
+function form(){const p=S.edit;return `<button class="back" data-a="noedit">← 戻る</button><h1>${p.id?'内容を編集':'新しい投稿を追加'}</h1>${p.media?.length?'<div class="info">日時や投稿文を変えると、もう一度お客様の確認が必要になります。</div>':''}<form class="form" id="pf"><div class="r2"><label class="f">投稿日<input name="date" type="date" required value="${esc(p.date)}"></label><label class="f">時刻<input name="time" type="time" required value="${esc(p.time)}"></label></div><label class="f">種類<select name="type" ${p.media?.length?'disabled':''}>${Object.entries(N).map(([k,t])=>`<option value="${k}" ${p.type===k?'selected':''}>${t}</option>`).join('')}</select></label><label class="f">タイトル<input name="title" required maxlength="80" value="${esc(p.title)}"></label><label class="f">企画（ねらい・流れ）<textarea name="aim" maxlength="300">${esc(p.aim)}</textarea></label><label class="f">投稿文<textarea name="caption" maxlength="2200" style="min-height:190px">${esc(p.caption)}</textarea></label><label class="f">確認していただきたいこと（お客様にも見えます）<textarea name="note" maxlength="500">${esc(p.note)}</textarea></label><button class="btn p">保存する</button></form>`}
+function render(top=true){if(!D)return login();if(S.tab==='admin'&&D.me.admin&&!S.users)S.users=structuredClone(D.users);nav();$('app').innerHTML=S.open&&P(S.open)?detail(P(S.open)):({home,plan,check,works,admin})[S.tab]();if(top)scrollTo(0,0);if(S.open)media(P(S.open));
+const f=$('pf');if(f)f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));v.type=v.type||S.edit.type;v.id=S.edit.id;run(async()=>{const r=await call('savePost',v);await load();S.edit=null;S.open=r.id;render()},'保存しました')};
+const i=$('file');if(i)i.onchange=()=>i.files.length&&run(()=>upload(P(S.open),[...i.files]),'登録しました。確認待ちになりました')}
+async function media(p){const me=++seq;for(let i=0;i<p.media.length;i++){const k=`${p.id}:${p.ver}:${i}`;try{if(!CACHE[k]){let n=0,t=1,a=[],m='';while(n<t){const r=await call('media',p.id,i,n++);t=r.parts;m=r.mime;a.push(Uint8Array.from(atob(r.b64),c=>c.charCodeAt(0)));if(me!==seq&&n<t)return}CACHE[k]={u:URL.createObjectURL(new Blob(a,{type:m})),m}}
+if(me!==seq)return;const e=document.querySelector(`[data-m="${i}"]`),c=CACHE[k];if(!e)return;const x=document.createElement(c.m==='video/mp4'?'video':'img');if(x.tagName==='VIDEO'){x.controls=x.playsInline=x.loop=true;if(p.thumb)x.poster=p.thumb}else x.alt=p.title;x.src=c.u;e.replaceChildren(x)}catch(err){const e=document.querySelector(`[data-m="${i}"]`);if(e&&me===seq)e.textContent=err.message}}}
+/* 登録 */
+const b64=b=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.onerror=()=>j(new Error('ファイルを読めませんでした'));f.readAsDataURL(b)});
+function draw(src,w,h,max){const s=Math.min(1,max/w),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c}
+async function upload(p,fs){const out=[];let th='';for(const f of fs){if(f.type==='video/mp4'){if(f.size>20*1048576)throw new Error('動画は20MBまでです。書き出しの設定で容量を下げてください');out.push({name:f.name,mime:f.type,b64:await b64(f)});const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(f);await new Promise((r,j)=>{v.onloadeddata=r;v.onerror=()=>j(new Error('この動画は再生できない形式です。H.264のMP4で書き出してください'))});await new Promise(r=>{v.onseeked=r;v.currentTime=Math.min(.6,v.duration/2)});if(!th)th=draw(v,v.videoWidth,v.videoHeight,240).toDataURL('image/jpeg',.65);URL.revokeObjectURL(v.src)}
+else if(f.type.startsWith('image/')){let b;try{b=await createImageBitmap(f)}catch(e){throw new Error('この画像は読み込めません。JPEGかPNGで保存し直してください')}out.push({name:f.name.replace(/\.\w+$/,'')+'.jpg',mime:'image/jpeg',b64:draw(b,b.width,b.height,1080).toDataURL('image/jpeg',.92).split(',')[1]});if(!th)th=draw(b,b.width,b.height,240).toDataURL('image/jpeg',.65)}else throw new Error('動画はMP4だけ登録できます（MOVは変換してください）')}
+await call('upload',p.id,out,th,'');await load();render()}
+const act=(n,...a)=>async()=>{try{await call(n,...a)}catch(e){await load().catch(()=>{});if(D)render(false);throw e}S.mode='';await load();render()};
+const syncU=()=>document.querySelectorAll('[data-u]').forEach(e=>{const [i,k]=e.dataset.u.split('.');S.users[i][k]=e.value});
+const A={tab(v){S.tab=v;S.open=null;S.mode='';S.edit=null;render();load().then(()=>{if(!S.open&&!S.edit&&S.tab===v&&v!=='admin')render(false)}).catch(()=>{})},
+mon(v){const [y,m]=S.ym.split('-').map(Number),d=new Date(y,m-1+ +v,1);S.ym=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;S.sel=null;render(false)},
+sel(v){S.sel=v;render(false);if(innerWidth<800)$('side').scrollIntoView({behavior:'smooth',block:'center'})},
+okplan(){run(act('approvePlan',S.ym),'計画を承認しました')},filter(v){S.f=v;render(false)},open(v){S.open=v;S.mode='';render()},close(){S.open=null;S.mode='';render()},
+fix(){S.mode='fix';render(false);$('ft').focus()},nofix(){S.mode='';render(false)},chip(v){const t=$('ft'),l=t.value.split('\n').filter(Boolean),i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);t.value=l.join('\n');document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',l.includes(c.dataset.v)))},
+send(){const p=P(S.open),t=$('ft').value.trim();if(!t)return toast('修正のご指示を入力してください',1);run(act('requestFix',p.id,p.ver,t),'ご指示を送りました')},
+ok(){const p=P(S.open);run(act('approve',p.id,p.ver),'承認しました')},undo(){const p=P(S.open);run(act('cancelApprove',p.id,p.ver),'確認待ちに戻しました')},
+edit(v){S.edit=v?structuredClone(P(v)):{date:'',time:'20:00',type:'feed',title:'',aim:'',caption:'',note:''};S.tab='admin';S.open=null;render()},noedit(){const i=S.edit.id;S.edit=null;if(i)S.open=i;render()},up(){$('file').click()},
+adduser(){syncU();S.users.push({email:'',name:'',role:'client',active:true});render(false)},deluser(v){syncU();S.users.splice(v,1);render(false)},saveusers(){syncU();run(async()=>{S.users=await call('saveUsers',S.users);await load();render(false)},'保存しました')},
+logout(){post({action:'logout',token:TOKEN}).catch(()=>{});TOKEN='';ls.set('token','');D=null;S={...S,tab:'home',open:null,edit:null,users:null};CACHE={};login()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
+if(TOKEN){$('app').innerHTML='<div class="work"><div class="spin"></div>読み込んでいます</div>';load().then(()=>render()).catch(e=>{if(TOKEN)$('app').innerHTML=`<div class="card">${esc(e.message)}<br><br><button class="btn s" onclick="location.reload()">もう一度読み込む</button></div>`})}else login();
+</script></body></html>
